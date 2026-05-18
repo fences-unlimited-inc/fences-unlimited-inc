@@ -83,8 +83,8 @@
 				<h3>Address</h3>
 				<address>
 					Doug &amp Tracy Langston<br />
-					P.O. Box 70634<br />
-					Nashville, Tennessee 37207
+					P.O. Box 233<br />
+					Joelton, Tennessee 37078
 				</address>
 			</div>
 
