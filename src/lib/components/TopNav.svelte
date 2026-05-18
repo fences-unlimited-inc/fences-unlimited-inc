@@ -4,7 +4,9 @@
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
 	import Icon from './Icon.svelte';
 
-	const navLinks = [
+	type Route = Parameters<typeof resolve>[0];
+
+	const navLinks: { href: Route; label: string }[] = [
 		{ href: '/', label: 'Home' },
 		{ href: '/residential', label: 'Residential' },
 		{ href: '/commercial', label: 'Commercial' },
@@ -62,6 +64,8 @@
 					href={PHONE_NUMBER_HREF}
 					rel="external"
 					class="phone-cta"
+					data-gtag-event="phone_call"
+					data-gtag-category="conversion"
 					on:click={() => (isMenuOpen = false)}
 				>
 					<Icon name="phone" />
@@ -78,6 +82,9 @@
 				rel="noopener noreferrer"
 				class="social-link"
 				aria-label="Visit Fences Unlimited Inc. on Facebook"
+				data-gtag-event="social_click"
+				data-gtag-label="Facebook"
+				data-gtag-category="engagement"
 				on:click={() => (isMenuOpen = false)}
 			>
 				<img src="/2023_Facebook_icon.svg" alt="Facebook Profile" width="24" height="24" />

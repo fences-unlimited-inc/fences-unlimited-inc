@@ -52,13 +52,22 @@
 			if (result.success) {
 				console.log(result);
 				formSubmitted = true;
+				const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+				g?.('event', 'generate_lead', {
+					event_category: 'contact_form',
+					fence_types: (formDataObj['fence-types'] as string[]).join(', ') || 'none'
+				});
 			} else {
 				console.error('Form submission failed:', result);
 				submissionError = true;
+				const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+				g?.('event', 'form_submit_error', { event_category: 'contact_form' });
 			}
 		} catch (error) {
 			console.error('Form submission error:', error);
 			submissionError = true;
+			const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+			g?.('event', 'form_submit_error', { event_category: 'contact_form' });
 		}
 	}
 </script>
@@ -91,11 +100,20 @@
 			<div class="info-block">
 				<h3>Get in Touch</h3>
 				<p>
-					<strong>Phone:</strong> <a href={PHONE_NUMBER_HREF} rel="external">{PHONE_NUMBER}</a><br
-					/>
+					<strong>Phone:</strong>
+					<a
+						href={PHONE_NUMBER_HREF}
+						rel="external"
+						data-gtag-event="phone_call"
+						data-gtag-category="conversion">{PHONE_NUMBER}</a
+					><br />
 					<strong>Fax:</strong> (615) 299-9719<br />
 					<strong>Email:</strong>
-					<a href="mailto:contact@fencesunlimitedinc.com">contact@fencesunlimitedinc.com</a>
+					<a
+						href="mailto:contact@fencesunlimitedinc.com"
+						data-gtag-event="email_click"
+						data-gtag-category="conversion">contact@fencesunlimitedinc.com</a
+					>
 				</p>
 			</div>
 		</section>

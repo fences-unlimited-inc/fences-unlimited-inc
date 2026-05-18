@@ -13,8 +13,15 @@
 </script>
 
 {#if href}
-	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-	<a {href} class="button {variant}" class:full-width={fullWidth} on:click {...$$restProps}>
+	<!-- eslint-disable svelte/no-navigation-without-resolve -->
+	<a
+		{href}
+		role="button"
+		class="button {variant}"
+		class:full-width={fullWidth}
+		on:click
+		{...$$restProps}
+	>
 		{#if iconName}
 			<span class="icon">
 				<Icon name={iconName} size={iconSize} color={iconColor} />
@@ -22,6 +29,7 @@
 		{/if}
 		<slot />
 	</a>
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button
 		{type}
