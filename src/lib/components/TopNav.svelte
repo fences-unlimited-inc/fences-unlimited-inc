@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
 	import Icon from './Icon.svelte';
@@ -27,7 +28,7 @@
 <svelte:window on:click={handleClickOutside} />
 
 <nav class="main-top-nav" aria-label="Main navigation" bind:this={navElement}>
-	<a class="nav-logo" href="/" tabindex="-1">
+	<a class="nav-logo" href={resolve('/')} tabindex="-1">
 		<img src="logo.svg" alt="fences unlimited inc logo" />
 	</a>
 
@@ -48,7 +49,7 @@
 		<div class="nav-links" id="main-navigation-links" class:open={isMenuOpen}>
 			{#each navLinks as link (link.href)}
 				<a
-					href={link.href}
+					href={resolve(link.href)}
 					aria-current={page.url.pathname === link.href}
 					on:click={() => (isMenuOpen = false)}
 				>
@@ -57,11 +58,16 @@
 			{/each}
 
 			<div class="cta-container">
-				<a href={PHONE_NUMBER_HREF} class="phone-cta" on:click={() => (isMenuOpen = false)}>
+				<a
+					href={PHONE_NUMBER_HREF}
+					rel="external"
+					class="phone-cta"
+					on:click={() => (isMenuOpen = false)}
+				>
 					<Icon name="phone" />
 					{PHONE_NUMBER}
 				</a>
-				<a href="/contact" class="quote-cta" on:click={() => (isMenuOpen = false)}>
+				<a href={resolve('/contact')} class="quote-cta" on:click={() => (isMenuOpen = false)}>
 					Get a Free Quote
 				</a>
 			</div>

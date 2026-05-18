@@ -8,8 +8,6 @@
 	const base = `https://${HOST}`;
 	let { children } = $props();
 
-	const GA_ID = 'G-MT56XRBK8T';
-
 	function buildBreadcrumb(pathname: string) {
 		const segments = pathname
 			.replace(/^\/|\/$/g, '')
@@ -49,7 +47,7 @@
 
 	function sendPageView(url: URL) {
 		if (typeof window === 'undefined') return;
-		const g = (window as any).gtag as undefined | ((...args: any[]) => void);
+		const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
 		if (!g) return;
 		g('event', 'page_view', {
 			page_location: url.toString(),
@@ -62,13 +60,17 @@
 		// initial page view after hydration to ensure SPA navigations are comparable
 		try {
 			sendPageView(new URL(location.href));
-		} catch {}
+		} catch {
+			// ignore
+		}
 
 		afterNavigate((nav) => {
 			try {
 				const u = nav.to?.url ?? new URL(location.href);
 				sendPageView(u);
-			} catch {}
+			} catch {
+				// ignore
+			}
 		});
 
 		const clickHandler = (e: MouseEvent) => {
@@ -83,7 +85,7 @@
 			if (!custom && el.tagName.toLowerCase() !== 'button' && el.getAttribute('role') !== 'button')
 				return;
 
-			const g = (window as any).gtag as undefined | ((...args: any[]) => void);
+			const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
 			if (!g) return;
 
 			const eventName = custom || 'button_click';
@@ -93,12 +95,14 @@
 				(el as HTMLElement).innerText?.trim() ||
 				'';
 			const category = el.dataset.gtagCategory || 'ui_interaction';
-			let extra: Record<string, any> = {};
+			let extra: Record<string, unknown> = {};
 			const raw = el.getAttribute('data-gtag-params');
 			if (raw) {
 				try {
 					extra = JSON.parse(raw);
-				} catch {}
+				} catch {
+					// ignore
+				}
 			}
 
 			g('event', eventName, {
@@ -114,7 +118,7 @@
 		document.addEventListener('click', clickHandler, { capture: true });
 
 		return () => {
-			document.removeEventListener('click', clickHandler, { capture: true } as any);
+			document.removeEventListener('click', clickHandler, { capture: true });
 		};
 	});
 </script>

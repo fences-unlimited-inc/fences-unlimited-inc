@@ -91,7 +91,8 @@
 			<div class="info-block">
 				<h3>Get in Touch</h3>
 				<p>
-					<strong>Phone:</strong> <a href={PHONE_NUMBER_HREF}>{PHONE_NUMBER}</a><br />
+					<strong>Phone:</strong> <a href={PHONE_NUMBER_HREF} rel="external">{PHONE_NUMBER}</a><br
+					/>
 					<strong>Fax:</strong> (615) 299-9719<br />
 					<strong>Email:</strong>
 					<a href="mailto:contact@fencesunlimitedinc.com">contact@fencesunlimitedinc.com</a>
