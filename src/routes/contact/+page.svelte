@@ -93,7 +93,7 @@
 				<address>
 					Doug &amp Tracy Langston<br />
 					P.O. Box 233<br />
-					Joelton, Tennessee 37078
+					Joelton, Tennessee 37080
 				</address>
 			</div>
 
@@ -107,7 +107,6 @@
 						data-gtag-event="phone_call"
 						data-gtag-category="conversion">{PHONE_NUMBER}</a
 					><br />
-					<strong>Fax:</strong> (615) 299-9719<br />
 					<strong>Email:</strong>
 					<a
 						href="mailto:contact@fencesunlimitedinc.com"
