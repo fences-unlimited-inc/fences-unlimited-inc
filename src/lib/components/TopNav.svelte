@@ -266,8 +266,8 @@
 			top: 90px;
 			right: 0;
 			width: 250px;
-			min-height: 425px;
-			height: calc(100vh - 80px);
+			height: calc(100vh - 90px);
+			overflow-y: auto;
 			flex-direction: column;
 			background-color: var(--color-nav-background);
 			padding: 1rem;
