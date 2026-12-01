@@ -1,2 +1,4 @@
 User-agent: *
+Allow: /
+
 Sitemap: https://www.fencesunlimitedinc.com/sitemap.xml

@@ -6,62 +6,66 @@
 	const residentialImages = [
 		{
 			src: '/privacy-fence.jpg',
-			alt: 'Privacy Fencing',
+			alt: 'Horizontal wood privacy fence along a side yard',
 			caption: 'Privacy Fencing'
 		},
 		{
 			src: '/pool-fence.jpg',
-			alt: 'Pool Enclosures',
+			alt: 'Black ornamental fence around a backyard pool',
 			caption: 'Pool Enclosures'
 		},
 		{
 			src: '/chain-link.jpg',
-			alt: 'Chain Link Fencing',
+			alt: 'Black vinyl-coated chain link fence around a yard',
 			caption: 'Chain Link Fencing'
 		},
 		{
 			src: '/wood-fence.jpg',
-			alt: 'Wood Fencing',
+			alt: 'Shadowbox wood fence along a driveway',
 			caption: 'Wood Fencing'
 		},
 		{
 			src: '/ornamental-fence.jpg',
-			alt: 'Ornamental Fencing',
+			alt: 'Wood X-rail fence with stacked-stone columns',
 			caption: 'Ornamental Fencing'
 		},
 		{
 			src: '/pvc-fence.jpg',
-			alt: 'PVC Fencing',
+			alt: 'Black fence with arched gate around a patio',
 			caption: 'PVC Fencing'
 		},
 		{
 			src: '/custom-gate.jpg',
-			alt: 'Custom Gates',
+			alt: 'Arched wood double gate in a privacy fence',
 			caption: 'Custom Gates'
 		},
 		{
 			src: '/pet-fence.jpg',
-			alt: 'Pet Containment',
+			alt: 'Wood picket fence in front of a craftsman-style home',
 			caption: 'Pet Containment'
 		},
 		{
 			src: '/split-rail-farm.jpg',
-			alt: 'Split Rail Farm Fence',
+			alt: 'Cedar split rail fence across a yard',
 			caption: 'Split Rail Farm Fence'
 		},
 		{
 			src: '/framed-farm.jpg',
-			alt: 'Framed Farm Fence with Wire',
+			alt: 'Wood-framed farm fence with wire mesh',
 			caption: 'Framed Farm Fence with Wire'
 		}
 	];
 </script>
 
 <svelte:head>
-	<title>Fences Unlimited Inc. | Residential Fencing in Middle Tennessee</title>
-	<meta property="og:title" content="Residential Fencing in Middle Tennessee" />
+	<title>Residential Fencing in Nashville, TN | Fences Unlimited Inc.</title>
+	<meta property="og:title" content="Residential Fencing in Nashville, TN" />
 	<meta
 		name="description"
+		content="Enhance your home's security and curb appeal with high-quality residential fences from Fences Unlimited Inc. in Nashville and Middle Tennessee."
+	/>
+	<meta
+		property="og:description"
 		content="Enhance your home's security and curb appeal with high-quality residential fences from Fences Unlimited Inc. in Nashville and Middle Tennessee."
 	/>
 </svelte:head>

@@ -4,14 +4,6 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<!-- Default Meta Tags -->
-		<meta
-			name="description"
-			property="og:description"
-			content="Fences Unlimited Inc. Servicing Nashville, Middle Tennessee,
-  and surrounding areas with the highest quality fencing. Contact us today for a free estimate!"
-		/>
-
 		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 		<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
 		<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png" />
@@ -23,7 +15,7 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Fences Unlimited Inc." />
 		<meta property="fb:admins" content="1438093509794101" />
-		<meta http-equiv="Content-Language" property="og:locale" content="en-us" />
+		<meta property="og:locale" content="en_US" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta
 			name="twitter:image"
@@ -40,30 +32,46 @@
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1500" />
 		<meta property="og:image:height" content="1000" />
-		<meta property="og:logo" content="https://www.fencesunlimitedinc.com/logo.svg" size="300x200" />
+		<meta property="og:image:alt" content="Fences Unlimited Inc. logo" />
 
 		<script type="application/ld+json">
 			{
-				"@context": "http://www.schema.org",
+				"@context": "https://schema.org",
 				"@type": "HomeAndConstructionBusiness",
-				"name": "Fences Unlimited Inc",
-				"url": "https://www.fencesunlimitedinc.com",
-				"logo": "https://www.fencesunlimitedinc.com/logo.svg",
+				"@id": "https://www.fencesunlimitedinc.com/#business",
+				"name": "Fences Unlimited Inc.",
+				"url": "https://www.fencesunlimitedinc.com/",
+				"logo": "https://www.fencesunlimitedinc.com/fences-unlimited-inc.png",
+				"image": [
+					"https://www.fencesunlimitedinc.com/aluminum-fence-feature.jpg",
+					"https://www.fencesunlimitedinc.com/residential-fencing.jpg",
+					"https://www.fencesunlimitedinc.com/commercial-fencing.jpg"
+				],
+				"description": "Residential and commercial fence contractor serving Nashville and Middle Tennessee since 1983.",
+				"foundingDate": "1983",
+				"sameAs": ["https://www.facebook.com/people/Fences-Unlimited-Inc/100045542240902/"],
 				"address": {
 					"@type": "PostalAddress",
-					"postOfficeBoxNumber": "P.O. Box 233",
-					"addressRegion": "Tennessee",
+					"postOfficeBoxNumber": "233",
 					"addressLocality": "Joelton",
+					"addressRegion": "TN",
 					"postalCode": "37080",
-					"addressCountry": "USA"
+					"addressCountry": "US"
 				},
-				"openingHours": "Mo 09:00-05:00 Tu 09:00-05:00 We 09:00-05:30 Th 09:00-05:00 Fr 09:00-05:00",
-				"telephone": "(615) 299-9979",
+				"openingHoursSpecification": [
+					{
+						"@type": "OpeningHoursSpecification",
+						"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+						"opens": "09:00",
+						"closes": "17:00"
+					}
+				],
+				"telephone": "+1-615-299-9979",
 				"email": "contact@fencesunlimitedinc.com",
 				"currenciesAccepted": "USD",
 				"isicV4": "4390",
 				"naics": "238990",
-				"paymentAccepted": "All major credit cards and financing is available.",
+				"paymentAccepted": "Cash, Check, Credit Card, Financing",
 				"areaServed": [
 					{
 						"@type": "City",

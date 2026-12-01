@@ -42,7 +42,9 @@
 
 	const seo = $derived({
 		canonical: `${base}${page.url.pathname}`,
-		breadcrumbLD: JSON.stringify(buildBreadcrumb(page.url.pathname), null, 2)
+		// A single-item breadcrumb (home page) adds nothing, so only emit it on sub-pages
+		breadcrumbLD:
+			page.url.pathname === '/' ? null : JSON.stringify(buildBreadcrumb(page.url.pathname), null, 2)
 	});
 
 	function sendPageView(url: URL) {
@@ -126,8 +128,10 @@
 <svelte:head>
 	<link rel="canonical" href={seo.canonical} />
 	<meta property="og:url" content={seo.canonical} />
-	<!-- eslint-disable-next-line svelte/no-at-html-tags no-useless-escape -->
-	{@html `<script type="application/ld+json">${seo.breadcrumbLD}<\/script>`}
+	{#if seo.breadcrumbLD}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags no-useless-escape -->
+		{@html `<script type="application/ld+json">${seo.breadcrumbLD}<\/script>`}
+	{/if}
 </svelte:head>
 
 <TopNav />

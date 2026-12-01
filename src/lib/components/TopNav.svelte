@@ -31,7 +31,7 @@
 
 <nav class="main-top-nav" aria-label="Main navigation" bind:this={navElement}>
 	<a class="nav-logo" href={resolve('/')} tabindex="-1">
-		<img src="logo.svg" alt="fences unlimited inc logo" />
+		<img src="/logo.svg" alt="Fences Unlimited Inc. logo" />
 	</a>
 
 	<button
