@@ -5,10 +5,14 @@
 </script>
 
 <svelte:head>
-	<title>Fences Unlimited Inc. | Fence Contractor in Middle Tennessee</title>
-	<meta property="og:title" content="Fence Contractor in Middle Tennessee" />
+	<title>Fence Contractor in Nashville, TN | Fences Unlimited Inc.</title>
+	<meta property="og:title" content="Fence Contractor in Nashville, TN" />
 	<meta
 		name="description"
+		content="Nashville’s trusted team for fencing—serving homeowners and businesses throughout Middle Tennessee. Explore solutions crafted to last, with free estimates and expert installation from Fences Unlimited Inc."
+	/>
+	<meta
+		property="og:description"
 		content="Nashville’s trusted team for fencing—serving homeowners and businesses throughout Middle Tennessee. Explore solutions crafted to last, with free estimates and expert installation from Fences Unlimited Inc."
 	/>
 </svelte:head>
@@ -19,7 +23,7 @@
 			<img
 				fetchpriority="high"
 				src="/aluminum-fence-feature.jpg"
-				alt="Professional fence installation"
+				alt="Black aluminum fence with brick columns in front of a brick home"
 			/>
 		</div>
 		<div class="hero-content">
@@ -62,7 +66,10 @@
 		<div class="highlight-card residential">
 			<div class="highlight-image">
 				<!-- Replace with actual residential image -->
-				<img src="/residential-fencing.jpg" alt="Residential fencing" />
+				<img
+					src="/residential-fencing.jpg"
+					alt="Wood privacy fence around the backyard of a new home"
+				/>
 			</div>
 			<div class="highlight-content">
 				<h3>Residential Fencing</h3>
@@ -77,7 +84,10 @@
 		<div class="highlight-card commercial">
 			<div class="highlight-image">
 				<!-- Replace with actual commercial image -->
-				<img src="/commercial-fencing.jpg" alt="Commercial fencing" />
+				<img
+					src="/commercial-fencing.jpg"
+					alt="Horizontal wood fence along a row of new townhomes"
+				/>
 			</div>
 			<div class="highlight-content">
 				<h3>Commercial Fencing</h3>

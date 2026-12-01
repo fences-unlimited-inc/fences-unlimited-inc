@@ -73,10 +73,14 @@
 </script>
 
 <svelte:head>
-	<title>Fences Unlimited Inc. | Contact</title>
-	<meta property="og:title" content="Contact Fences Unlimited Inc." />
+	<title>Get a Free Fence Estimate | Fences Unlimited Inc.</title>
+	<meta property="og:title" content="Get a Free Fence Estimate" />
 	<meta
 		name="description"
+		content="Get in touch with Fences Unlimited Inc. for questions, quotes, or to schedule your fencing project. Serving greater Nashville and Middle Tennessee with friendly, expert service."
+	/>
+	<meta
+		property="og:description"
 		content="Get in touch with Fences Unlimited Inc. for questions, quotes, or to schedule your fencing project. Serving greater Nashville and Middle Tennessee with friendly, expert service."
 	/>
 	<script src="https://web3forms.com/client/script.js" async defer></script>
