@@ -1,0 +1,64 @@
+# Manually notify IndexNow search engines (Bing, Yandex, Seznam, Naver, Yep)
+# that pages have changed. Google does not use IndexNow.
+#
+# Run from the Actions tab after a deploy whose changes are worth re-indexing
+# quickly. Submits every URL in the live sitemap.
+name: Submit URLs to IndexNow
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  HOST: www.fencesunlimitedinc.com
+  # Not a secret: the key is public and served from the site root as proof of ownership.
+  INDEXNOW_KEY: 259ac12575c04b1c84ce55dda90bcd18
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the key file is live
+        run: |
+          served=$(curl -fsS "https://$HOST/$INDEXNOW_KEY.txt")
+          if [ "$served" != "$INDEXNOW_KEY" ]; then
+            echo "::error::https://$HOST/$INDEXNOW_KEY.txt does not serve the key. Deploy it first."
+            exit 1
+          fi
+
+      - name: Collect URLs from the sitemap
+        run: |
+          curl -fsS "https://$HOST/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' \
+            | sed -e 's/<loc>//' -e 's/<\/loc>//' > urls.txt
+          if [ ! -s urls.txt ]; then
+            echo "::error::No URLs to submit."
+            exit 1
+          fi
+          if grep -v "^https://$HOST/" urls.txt; then
+            echo "::error::The URLs above are not on https://$HOST/."
+            exit 1
+          fi
+          echo "Submitting:"
+          cat urls.txt
+
+      - name: Submit to IndexNow
+        run: |
+          jq -n --arg host "$HOST" --arg key "$INDEXNOW_KEY" --rawfile urls urls.txt '{
+            host: $host,
+            key: $key,
+            keyLocation: "https://\($host)/\($key).txt",
+            urlList: ($urls | split("\n") | map(select(length > 0)))
+          }' > payload.json
+          status=$(curl -sS -o response.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @payload.json \
+            https://api.indexnow.org/indexnow)
+          echo "HTTP $status"
+          cat response.txt
+          case "$status" in
+            200|202) echo "Accepted." ;;
+            *) echo "::error::IndexNow returned HTTP $status"; exit 1 ;;
+          esac
