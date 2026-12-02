@@ -71,6 +71,8 @@
 		}
 
 		afterNavigate((nav) => {
+			// The initial load ('enter') is already sent above
+			if (nav.type === 'enter') return;
 			if (nav.shallow && nav.type === 'goto') return;
 
 			try {

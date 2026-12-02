@@ -30,7 +30,7 @@
 
 <nav class="main-top-nav" aria-label="Main navigation" bind:this={navElement}>
 	<a class="nav-logo" href={resolve('/')} tabindex="-1">
-		<img src="/logo.svg" alt="Fences Unlimited Inc. logo" />
+		<img src="/logo.svg" alt="Fences Unlimited Inc. logo" width="300" height="200" />
 	</a>
 
 	<button
@@ -191,8 +191,6 @@
 	.quote-cta {
 		display: inline-block;
 		padding: 0.5rem 1rem;
-		background-color: #ff5722;
-		color: white;
 		font-weight: 600;
 		text-decoration: none;
 		border-radius: 4px;
@@ -200,8 +198,19 @@
 	}
 
 	.quote-cta:hover {
-		background-color: #f44336;
 		transform: translateY(-2px);
+	}
+
+	/* Colours need the .nav-links prefix to outrank `.nav-links a` / `.nav-links a:hover`,
+	   which would otherwise set dark text and replace the background on hover */
+	.nav-links .quote-cta {
+		background-color: var(--color-primary);
+		color: white;
+	}
+
+	.nav-links .quote-cta:hover {
+		background-color: var(--color-primary-dark);
+		color: white;
 	}
 
 	.nav-logo {
@@ -211,6 +220,7 @@
 
 	.nav-logo img {
 		width: 115px;
+		height: auto;
 	}
 
 	.hamburger {
