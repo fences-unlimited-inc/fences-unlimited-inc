@@ -202,6 +202,23 @@
 			});
 		</script>
 
+		<!-- Microsoft Clarity -->
+		<script>
+			// Queue stub so clarity(...) calls made before the tag loads aren't lost.
+			window.clarity =
+				window.clarity ||
+				function () {
+					(window.clarity.q = window.clarity.q || []).push(arguments);
+				};
+			// Deferred to after load, like gtag.js above, so it doesn't compete with the page.
+			window.addEventListener('load', function () {
+				var s = document.createElement('script');
+				s.async = true;
+				s.src = 'https://www.clarity.ms/tag/zmvdxh497q?ref=bwt';
+				document.head.appendChild(s);
+			});
+		</script>
+
 		%sveltekit.head%
 
 		<style>
