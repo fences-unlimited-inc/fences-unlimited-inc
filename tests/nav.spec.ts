@@ -19,9 +19,14 @@ test.describe('current page has current nav', () => {
 			await page.goto('/');
 
 			const hamburgerButton = page.locator('button[aria-label="Toggle navigation menu"]');
-			const isExpanded = (await hamburgerButton.getAttribute('aria-expanded')) === 'true';
-			if ((await hamburgerButton.isVisible()) && !isExpanded) {
-				await hamburgerButton.click();
+			if (await hamburgerButton.isVisible()) {
+				// A click before hydration is lost, so retry until the menu reports it is open
+				await expect(async () => {
+					if ((await hamburgerButton.getAttribute('aria-expanded')) !== 'true') {
+						await hamburgerButton.click();
+					}
+					await expect(hamburgerButton).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
+				}).toPass();
 			}
 
 			let navMenu = page.locator('nav');

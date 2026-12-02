@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Button from './Button.svelte';
-	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
+	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
 
 	interface Props {
 		title: string;

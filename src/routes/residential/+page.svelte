@@ -1,7 +1,7 @@
 <script>
-	import Tagline from '$lib/components/Tagline.svelte';
-	import ImageGrid from '$lib/components/ImageGrid.svelte';
-	import CTASection from '$lib/components/CTASection.svelte';
+	import Tagline from '#lib/components/Tagline.svelte';
+	import ImageGrid from '#lib/components/ImageGrid.svelte';
+	import CTASection from '#lib/components/CTASection.svelte';
 
 	const residentialImages = [
 		{

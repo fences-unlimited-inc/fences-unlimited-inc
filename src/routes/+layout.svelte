@@ -1,10 +1,10 @@
 <script lang="ts">
-	import TopNav from '$lib/components/TopNav.svelte';
+	import TopNav from '#lib/components/TopNav.svelte';
 
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { HOST } from '$lib/constants';
+	import { HOST } from '#lib/constants.ts';
 	const base = `https://${HOST}`;
 	let { children } = $props();
 
@@ -67,6 +67,8 @@
 		}
 
 		afterNavigate((nav) => {
+			if (nav.shallow && nav.type === 'goto') return;
+
 			try {
 				const u = nav.to?.url ?? new URL(location.href);
 				sendPageView(u);

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Tagline from '$lib/components/Tagline.svelte';
-	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
-	import Button from '$lib/components/Button.svelte';
+	import Tagline from '#lib/components/Tagline.svelte';
+	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
+	import Button from '#lib/components/Button.svelte';
 
 	let formElement = $state<HTMLFormElement>();
 	let formSubmitted = $state(false);

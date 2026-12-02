@@ -1,7 +1,7 @@
 <script>
-	import Button from '$lib/components/Button.svelte';
-	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
-	import Tagline from '$lib/components/Tagline.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
+	import Tagline from '#lib/components/Tagline.svelte';
 </script>
 
 <svelte:head>
