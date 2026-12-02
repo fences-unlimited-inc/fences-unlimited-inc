@@ -1,5 +1,6 @@
 <script lang="ts">
 	import TopNav from '#lib/components/TopNav.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
@@ -41,10 +42,13 @@
 	}
 
 	const seo = $derived({
-		canonical: `${base}${page.url.pathname}`,
+		// Error pages must not claim a canonical URL (they are noindex)
+		canonical: page.error ? null : `${base}${page.url.pathname}`,
 		// A single-item breadcrumb (home page) adds nothing, so only emit it on sub-pages
 		breadcrumbLD:
-			page.url.pathname === '/' ? null : JSON.stringify(buildBreadcrumb(page.url.pathname), null, 2)
+			page.error || page.url.pathname === '/'
+				? null
+				: JSON.stringify(buildBreadcrumb(page.url.pathname), null, 2)
 	});
 
 	function sendPageView(url: URL) {
@@ -128,8 +132,10 @@
 </script>
 
 <svelte:head>
-	<link rel="canonical" href={seo.canonical} />
-	<meta property="og:url" content={seo.canonical} />
+	{#if seo.canonical}
+		<link rel="canonical" href={seo.canonical} />
+		<meta property="og:url" content={seo.canonical} />
+	{/if}
 	{#if seo.breadcrumbLD}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags no-useless-escape -->
 		{@html `<script type="application/ld+json">${seo.breadcrumbLD}<\/script>`}
@@ -139,3 +145,5 @@
 <TopNav />
 
 {@render children()}
+
+<Footer />

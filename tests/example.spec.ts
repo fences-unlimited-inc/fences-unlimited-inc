@@ -16,7 +16,7 @@ test.describe('responsive design tests', () => {
 		await page.goto('/');
 
 		// Check that the navigation menu is visible
-		const navMenu = page.locator('nav');
+		const navMenu = page.locator('nav[aria-label="Main navigation"]');
 		await expect(navMenu).toBeVisible();
 	});
 
