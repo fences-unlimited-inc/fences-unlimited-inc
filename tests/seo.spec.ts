@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 const ORIGIN = 'https://www.fencesunlimitedinc.com';
 const PAGES = ['/', '/residential', '/commercial', '/contact'];

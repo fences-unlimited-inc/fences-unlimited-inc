@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // Test that runs on all browsers
 test('homepage has correct title', async ({ page }) => {
