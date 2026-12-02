@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
+	import type { RouteId } from '$app/types';
+	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
 	import Icon from './Icon.svelte';
 
-	type Route = Parameters<typeof resolve>[0];
-
-	const navLinks: { href: Route; label: string }[] = [
+	const navLinks: { href: RouteId; label: string }[] = [
 		{ href: '/', label: 'Home' },
 		{ href: '/residential', label: 'Residential' },
 		{ href: '/commercial', label: 'Commercial' },
