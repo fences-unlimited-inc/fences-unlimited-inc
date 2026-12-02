@@ -2,55 +2,65 @@
 	import Tagline from '#lib/components/Tagline.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import CTASection from '#lib/components/CTASection.svelte';
+	import privacyFence from '#lib/assets/privacy-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import poolFence from '#lib/assets/pool-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import chainLink from '#lib/assets/chain-link.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import woodFence from '#lib/assets/wood-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import ornamentalFence from '#lib/assets/ornamental-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import pvcFence from '#lib/assets/pvc-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import customGate from '#lib/assets/custom-gate.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import petFence from '#lib/assets/pet-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import splitRailFarm from '#lib/assets/split-rail-farm.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import framedFarm from '#lib/assets/framed-farm.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 
 	const residentialImages = [
 		{
-			src: '/privacy-fence.jpg',
+			src: privacyFence,
 			alt: 'Horizontal wood privacy fence along a side yard',
 			caption: 'Privacy Fencing'
 		},
 		{
-			src: '/pool-fence.jpg',
+			src: poolFence,
 			alt: 'Black ornamental fence around a backyard pool',
 			caption: 'Pool Enclosures'
 		},
 		{
-			src: '/chain-link.jpg',
+			src: chainLink,
 			alt: 'Black vinyl-coated chain link fence around a yard',
 			caption: 'Chain Link Fencing'
 		},
 		{
-			src: '/wood-fence.jpg',
+			src: woodFence,
 			alt: 'Shadowbox wood fence along a driveway',
 			caption: 'Wood Fencing'
 		},
 		{
-			src: '/ornamental-fence.jpg',
+			src: ornamentalFence,
 			alt: 'Wood X-rail fence with stacked-stone columns',
 			caption: 'Ornamental Fencing'
 		},
 		{
-			src: '/pvc-fence.jpg',
+			src: pvcFence,
 			alt: 'Black fence with arched gate around a patio',
 			caption: 'PVC Fencing'
 		},
 		{
-			src: '/custom-gate.jpg',
+			src: customGate,
 			alt: 'Arched wood double gate in a privacy fence',
 			caption: 'Custom Gates'
 		},
 		{
-			src: '/pet-fence.jpg',
+			src: petFence,
 			alt: 'Wood picket fence in front of a craftsman-style home',
 			caption: 'Pet Containment'
 		},
 		{
-			src: '/split-rail-farm.jpg',
+			src: splitRailFarm,
 			alt: 'Cedar split rail fence across a yard',
 			caption: 'Split Rail Farm Fence'
 		},
 		{
-			src: '/framed-farm.jpg',
+			src: framedFarm,
 			alt: 'Wood-framed farm fence with wire mesh',
 			caption: 'Framed Farm Fence with Wire'
 		}
@@ -72,7 +82,7 @@
 
 <div class="residential-section">
 	<Tagline
-		title="Residential Fencing"
+		title="Residential Fence Installation in Nashville, TN"
 		mainTagline="Beautiful. Durable. Affordable."
 		subTagline="Quality fencing solutions for your home"
 	/>

@@ -26,7 +26,10 @@
 
 	h1 {
 		color: var(--color-text-dark);
-		font-size: 2.8rem;
+		/* Scales down on narrow screens so long, keyword-rich headings don't wrap excessively */
+		font-size: clamp(1.9rem, 4vw + 0.75rem, 2.8rem);
+		line-height: 1.15;
+		text-wrap: balance;
 		margin-bottom: 2rem;
 		text-align: center;
 	}
@@ -50,6 +53,10 @@
 	}
 
 	@media (max-width: 768px) {
+		h1 {
+			margin-bottom: 1rem;
+		}
+
 		.main-tagline {
 			font-size: 1.6rem;
 		}

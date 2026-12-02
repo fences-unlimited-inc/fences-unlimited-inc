@@ -29,11 +29,11 @@ test.describe('current page has current nav', () => {
 				}).toPass();
 			}
 
-			let navMenu = page.locator('nav');
+			let navMenu = page.locator('nav[aria-label="Main navigation"]');
 			await expect(navMenu).toBeVisible();
 			await navMenu.locator(`a:has-text("${text}")`).click();
 			await expect(page).toHaveURL(href);
-			navMenu = page.locator('nav');
+			navMenu = page.locator('nav[aria-label="Main navigation"]');
 			const currentNav = navMenu.locator('a[aria-current="true"]');
 			await expect(currentNav).toHaveAttribute('href', href);
 		});

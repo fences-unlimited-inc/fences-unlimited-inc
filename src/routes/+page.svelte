@@ -2,6 +2,9 @@
 	import Button from '#lib/components/Button.svelte';
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
 	import Tagline from '#lib/components/Tagline.svelte';
+	import heroImage from '#lib/assets/aluminum-fence-feature.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import residentialImage from '#lib/assets/residential-fencing.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import commercialImage from '#lib/assets/commercial-fencing.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 </script>
 
 <svelte:head>
@@ -9,27 +12,28 @@
 	<meta property="og:title" content="Fence Contractor in Nashville, TN" />
 	<meta
 		name="description"
-		content="Nashville’s trusted team for fencing—serving homeowners and businesses throughout Middle Tennessee. Explore solutions crafted to last, with free estimates and expert installation from Fences Unlimited Inc."
+		content="Nashville fence contractor since 1983. Residential and commercial fence installation across Middle Tennessee, with free estimates from Fences Unlimited Inc."
 	/>
 	<meta
 		property="og:description"
-		content="Nashville’s trusted team for fencing—serving homeowners and businesses throughout Middle Tennessee. Explore solutions crafted to last, with free estimates and expert installation from Fences Unlimited Inc."
+		content="Nashville fence contractor since 1983. Residential and commercial fence installation across Middle Tennessee, with free estimates from Fences Unlimited Inc."
 	/>
 </svelte:head>
 
 <main class="landing-page">
 	<section class="hero">
 		<div class="hero-image">
-			<img
+			<enhanced:img
 				fetchpriority="high"
-				src="/aluminum-fence-feature.jpg"
+				src={heroImage}
+				sizes="100vw"
 				alt="Black aluminum fence with brick columns in front of a brick home"
 			/>
 		</div>
 		<div class="hero-content">
 			<div class="content-panel">
 				<Tagline
-					title="Professional Fencing Solutions"
+					title="Fence Installation in Nashville & Middle Tennessee"
 					mainTagline="Building Security & Style Since 1983"
 					subTagline="Expert fence installation for residential and commercial properties"
 				/>
@@ -65,9 +69,10 @@
 	<section class="service-highlights">
 		<div class="highlight-card residential">
 			<div class="highlight-image">
-				<!-- Replace with actual residential image -->
-				<img
-					src="/residential-fencing.jpg"
+				<enhanced:img
+					src={residentialImage}
+					sizes="(min-width: 861px) 568px, 100vw"
+					loading="lazy"
 					alt="Wood privacy fence around the backyard of a new home"
 				/>
 			</div>
@@ -83,9 +88,10 @@
 
 		<div class="highlight-card commercial">
 			<div class="highlight-image">
-				<!-- Replace with actual commercial image -->
-				<img
-					src="/commercial-fencing.jpg"
+				<enhanced:img
+					src={commercialImage}
+					sizes="(min-width: 861px) 568px, 100vw"
+					loading="lazy"
 					alt="Horizontal wood fence along a row of new townhomes"
 				/>
 			</div>
@@ -159,7 +165,7 @@
 		overflow: hidden;
 	}
 
-	.hero-image img {
+	.hero-image :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -221,7 +227,7 @@
 		height: 300px;
 	}
 
-	.highlight-image img {
+	.highlight-image :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

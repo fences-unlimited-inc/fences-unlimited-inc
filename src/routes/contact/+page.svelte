@@ -78,17 +78,20 @@
 	<meta property="og:title" content="Get a Free Fence Estimate" />
 	<meta
 		name="description"
-		content="Get in touch with Fences Unlimited Inc. for questions, quotes, or to schedule your fencing project. Serving greater Nashville and Middle Tennessee with friendly, expert service."
+		content="Request a free fence estimate from Fences Unlimited Inc. Call (615) 299-9979 or send us your project details. Serving Nashville and Middle Tennessee."
 	/>
 	<meta
 		property="og:description"
-		content="Get in touch with Fences Unlimited Inc. for questions, quotes, or to schedule your fencing project. Serving greater Nashville and Middle Tennessee with friendly, expert service."
+		content="Request a free fence estimate from Fences Unlimited Inc. Call (615) 299-9979 or send us your project details. Serving Nashville and Middle Tennessee."
 	/>
 	<script src="https://web3forms.com/client/script.js" async defer></script>
 </svelte:head>
 
 <div class="contact-page">
-	<Tagline title="Contact Us" mainTagline="Let's Build Your Perfect Fence Together" />
+	<Tagline
+		title="Contact Us for a Free Fence Estimate"
+		mainTagline="Let's Build Your Perfect Fence Together"
+	/>
 
 	<div class="contact-content">
 		<section class="contact-info">

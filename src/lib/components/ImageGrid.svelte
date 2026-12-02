@@ -1,7 +1,9 @@
 <script lang="ts">
+	import type { Picture } from 'vite-imagetools';
+
 	interface Props {
 		images: Array<{
-			src: string;
+			src: Picture;
 			alt: string;
 			caption: string;
 		}>;
@@ -13,12 +15,17 @@
 
 <div class="image-grid" style="--columns: {columns}">
 	{#each images as image (image.alt)}
-		<div class="image-card">
+		<figure class="image-card">
 			<div class="placeholder-image">
-				<img src={image.src} alt={image.alt} />
+				<enhanced:img
+					src={image.src}
+					alt={image.alt}
+					sizes="(min-width: 861px) 380px, 100vw"
+					loading="lazy"
+				/>
 			</div>
-			<p class="image-caption">{image.caption}</p>
-		</div>
+			<figcaption class="image-caption">{image.caption}</figcaption>
+		</figure>
 	{/each}
 </div>
 
@@ -32,6 +39,7 @@
 
 	.image-card {
 		text-align: center;
+		margin: 0;
 	}
 
 	.placeholder-image {
@@ -42,7 +50,7 @@
 		overflow: hidden;
 	}
 
-	.placeholder-image img {
+	.placeholder-image :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

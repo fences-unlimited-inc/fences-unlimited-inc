@@ -2,45 +2,53 @@
 	import Tagline from '#lib/components/Tagline.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import CTASection from '#lib/components/CTASection.svelte';
+	import sportsField from '#lib/assets/sports-field.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import basketballCourt from '#lib/assets/basketball-court.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import industrialGate from '#lib/assets/industrial-gate.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import indoorWarehouse from '#lib/assets/indoor-warehouse.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import prisonGate from '#lib/assets/prison-gate.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import playground from '#lib/assets/playground.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import bollards from '#lib/assets/bollards.jpg?enhanced&w=1200;800;400&withoutEnlargement';
+	import enclosuresAndDoors from '#lib/assets/enclosures-and-doors.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 
 	const commercialImages = [
 		{
-			src: '/sports-field.jpg',
+			src: sportsField,
 			alt: 'Ballfield with tall backstop fencing and netting',
 			caption: 'Sports Fields and Batting Cages'
 		},
 		{
-			src: '/basketball-court.jpg',
+			src: basketballCourt,
 			alt: 'Black chain link fence enclosing an outdoor basketball court',
 			caption: 'Basketball courts, Tennis Courts, and Netting'
 		},
 		{
-			src: '/industrial-gate.jpg',
+			src: industrialGate,
 			alt: 'Black steel security gate at a pool entrance',
 			caption: 'Industrial Security Gates and Fencing'
 		},
 		{
-			src: '/indoor-warehouse.jpg',
+			src: indoorWarehouse,
 			alt: 'Wire mesh partition fencing inside a warehouse',
 			caption: 'Warehouse - Indoor'
 		},
 		{
-			src: '/prison-gate.jpg',
+			src: prisonGate,
 			alt: 'Chain link security gate with yellow safety bollards',
 			caption: 'Prisons'
 		},
 		{
-			src: '/playground.jpg',
+			src: playground,
 			alt: 'Chain link fence around a school playground',
 			caption: 'Playgrounds'
 		},
 		{
-			src: '/bollards.jpg',
+			src: bollards,
 			alt: 'Black bollards with rope barrier along a parking area',
 			caption: 'Bollards'
 		},
 		{
-			src: '/enclosures-and-doors.jpg',
+			src: enclosuresAndDoors,
 			alt: 'Wood slat enclosures with doors beneath elevated townhomes',
 			caption: 'Enclosures and Doors'
 		}
@@ -52,17 +60,17 @@
 	<meta property="og:title" content="Commercial Fencing in Nashville, TN" />
 	<meta
 		name="description"
-		content="Secure your commercial property with custom fencing, security gates, sports enclosures, and more. Fences Unlimited Inc. delivers solutions for businesses all across Nashville and Middle Tennessee."
+		content="Commercial fencing, security gates, sports enclosures, and more for businesses across Nashville and Middle Tennessee. Free quotes from Fences Unlimited Inc."
 	/>
 	<meta
 		property="og:description"
-		content="Secure your commercial property with custom fencing, security gates, sports enclosures, and more. Fences Unlimited Inc. delivers solutions for businesses all across Nashville and Middle Tennessee."
+		content="Commercial fencing, security gates, sports enclosures, and more for businesses across Nashville and Middle Tennessee. Free quotes from Fences Unlimited Inc."
 	/>
 </svelte:head>
 
 <div class="commercial-section">
 	<Tagline
-		title="Commercial Fencing"
+		title="Commercial Fencing in Nashville, TN"
 		mainTagline="Secure. Professional. Dependable."
 		subTagline="Industrial-grade fencing solutions for your business infrastructure"
 	/>
