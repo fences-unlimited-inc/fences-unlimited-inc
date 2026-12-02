@@ -182,7 +182,6 @@
 		</script>
 
 		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-MT56XRBK8T"></script>
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
@@ -192,6 +191,15 @@
 			// Initial config; SPA navigations will be tracked from +layout.svelte
 			// Disable automatic initial page_view to avoid double-counting in SPA
 			gtag('config', 'G-MT56XRBK8T', { send_page_view: false });
+			// Load gtag.js after the page has loaded so it doesn't compete with the page for
+			// bandwidth (it is ~180 KB and was the main drag on mobile LCP). Calls made before
+			// then are queued in dataLayer and sent once it arrives.
+			window.addEventListener('load', function () {
+				var s = document.createElement('script');
+				s.async = true;
+				s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MT56XRBK8T';
+				document.head.appendChild(s);
+			});
 		</script>
 
 		%sveltekit.head%
@@ -342,6 +350,9 @@
 			:root {
 				/* Colors */
 				--color-primary: #a73952;
+				--color-primary-dark: #8a2e43;
+				--color-secondary: #2c5282;
+				--color-secondary-dark: #2a4365;
 				--color-text-dark: #333;
 				--color-text-muted: #666;
 				--color-background-light: #f5f5f5;

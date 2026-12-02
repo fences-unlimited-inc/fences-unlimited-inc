@@ -76,12 +76,12 @@
 	}
 
 	.primary {
-		background-color: var(--color-primary, #2c5282);
+		background-color: var(--color-primary);
 		color: white;
 	}
 
 	.primary:hover:not(:disabled) {
-		background-color: var(--color-primary-dark, #2a4365);
+		background-color: var(--color-primary-dark);
 	}
 
 	.secondary {
@@ -94,40 +94,28 @@
 		background-color: #eaeaea;
 	}
 
-	.call {
-		background-color: #2c5282;
-		color: white;
-	}
-
-	.call:hover:not(:disabled) {
-		background-color: #2a4365;
-	}
-
-	.quote {
-		background-color: #ff5722;
-		color: white;
-	}
-
-	.quote:hover:not(:disabled) {
-		background-color: #f44336;
-	}
-
-	.residential {
-		background-color: #4caf50;
-		color: white;
-	}
-
-	.residential:hover:not(:disabled) {
-		background-color: #3d8b40;
-	}
-
+	/* Two-colour CTA palette from the site design (white text >= 6:1 contrast):
+	   brand maroon for primary actions, navy for secondary ones. */
+	.call,
 	.commercial {
-		background-color: #2196f3;
+		background-color: var(--color-secondary);
 		color: white;
 	}
 
+	.call:hover:not(:disabled),
 	.commercial:hover:not(:disabled) {
-		background-color: #1976d2;
+		background-color: var(--color-secondary-dark);
+	}
+
+	.quote,
+	.residential {
+		background-color: var(--color-primary);
+		color: white;
+	}
+
+	.quote:hover:not(:disabled),
+	.residential:hover:not(:disabled) {
+		background-color: var(--color-primary-dark);
 	}
 
 	.button:disabled {
