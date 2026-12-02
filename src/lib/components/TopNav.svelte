@@ -134,9 +134,11 @@
 		transform: translateX(-50%);
 	}
 
+	/* Link text on the tan nav uses the darker maroon: the brand maroon is only 3.7:1 there.
+	   The hover tint is light (not dark) so the text keeps >= 4.5:1. */
 	.nav-links a:hover {
-		background-color: rgba(0, 0, 0, 0.05);
-		color: var(--color-primary);
+		background-color: rgba(255, 255, 255, 0.25);
+		color: var(--color-primary-dark);
 	}
 
 	.nav-links a:hover::after {
@@ -144,7 +146,7 @@
 	}
 
 	.nav-links a[aria-current='true'] {
-		color: var(--color-primary);
+		color: var(--color-primary-dark);
 		font-weight: 600;
 	}
 
