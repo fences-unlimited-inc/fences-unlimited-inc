@@ -1,7 +1,11 @@
 <script lang="ts">
-	export let name: 'phone' | string;
-	export let size: number = 16;
-	export let color: string = 'currentColor';
+	interface Props {
+		name: 'phone' | string;
+		size?: number;
+		color?: string;
+	}
+
+	let { name, size = 16, color = 'currentColor' }: Props = $props();
 </script>
 
 {#if name === 'phone'}

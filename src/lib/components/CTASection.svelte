@@ -2,9 +2,13 @@
 	import Button from './Button.svelte';
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
 
-	export let title: string;
-	export let description: string;
-	export let quoteButtonText: string = 'Get a Free Quote';
+	interface Props {
+		title: string;
+		description: string;
+		quoteButtonText?: string;
+	}
+
+	let { title, description, quoteButtonText = 'Get a Free Quote' }: Props = $props();
 </script>
 
 <div class="cta-section">

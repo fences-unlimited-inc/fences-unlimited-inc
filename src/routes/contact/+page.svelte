@@ -3,10 +3,10 @@
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '$lib/constants';
 	import Button from '$lib/components/Button.svelte';
 
-	let formElement: HTMLFormElement;
-	let formSubmitted = false;
-	let submissionError = false;
-	let isSubmitting = false;
+	let formElement = $state<HTMLFormElement>();
+	let formSubmitted = $state(false);
+	let submissionError = $state(false);
+	let isSubmitting = $state(false);
 
 	const fenceTypes = [
 		'Wood',
@@ -18,7 +18,8 @@
 		'Commercial Chain Link'
 	];
 
-	async function handleSubmit() {
+	async function handleSubmit(event: SubmitEvent) {
+		event.preventDefault();
 		if (isSubmitting) return;
 
 		isSubmitting = true;
@@ -138,7 +139,7 @@
 					</div>
 				{/if}
 
-				<form bind:this={formElement} on:submit|preventDefault={handleSubmit}>
+				<form bind:this={formElement} onsubmit={handleSubmit}>
 					<input type="hidden" name="access_key" value="99226058-4277-4d38-95fa-4aa669cb9be8" />
 					<input type="hidden" name="subject" value="Website form lead" />
 					<input type="hidden" name="from_name" value="Web Form" />

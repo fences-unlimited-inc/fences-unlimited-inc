@@ -13,8 +13,8 @@
 		{ href: '/contact', label: 'Contact Us' }
 	];
 
-	let isMenuOpen = false;
-	let navElement: HTMLElement;
+	let isMenuOpen = $state(false);
+	let navElement = $state<HTMLElement>();
 
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
@@ -27,7 +27,7 @@
 	}
 </script>
 
-<svelte:window on:click={handleClickOutside} />
+<svelte:window onclick={handleClickOutside} />
 
 <nav class="main-top-nav" aria-label="Main navigation" bind:this={navElement}>
 	<a class="nav-logo" href={resolve('/')} tabindex="-1">
@@ -37,7 +37,7 @@
 	<button
 		class="hamburger"
 		class:open={isMenuOpen}
-		on:click={toggleMenu}
+		onclick={toggleMenu}
 		aria-label="Toggle navigation menu"
 		aria-controls="main-navigation-links"
 		aria-expanded={isMenuOpen}
@@ -53,7 +53,7 @@
 				<a
 					href={resolve(link.href)}
 					aria-current={page.url.pathname === link.href}
-					on:click={() => (isMenuOpen = false)}
+					onclick={() => (isMenuOpen = false)}
 				>
 					{link.label}
 				</a>
@@ -66,12 +66,12 @@
 					class="phone-cta"
 					data-gtag-event="phone_call"
 					data-gtag-category="conversion"
-					on:click={() => (isMenuOpen = false)}
+					onclick={() => (isMenuOpen = false)}
 				>
 					<Icon name="phone" />
 					{PHONE_NUMBER}
 				</a>
-				<a href={resolve('/contact')} class="quote-cta" on:click={() => (isMenuOpen = false)}>
+				<a href={resolve('/contact')} class="quote-cta" onclick={() => (isMenuOpen = false)}>
 					Get a Free Quote
 				</a>
 			</div>
@@ -85,7 +85,7 @@
 				data-gtag-event="social_click"
 				data-gtag-label="Facebook"
 				data-gtag-category="engagement"
-				on:click={() => (isMenuOpen = false)}
+				onclick={() => (isMenuOpen = false)}
 			>
 				<img src="/2023_Facebook_icon.svg" alt="Facebook Profile" width="24" height="24" />
 			</a>
