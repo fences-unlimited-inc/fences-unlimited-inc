@@ -1,7 +1,11 @@
 <script lang="ts">
-	export let title: string;
-	export let mainTagline: string;
-	export let subTagline: string | undefined = undefined;
+	interface Props {
+		title: string;
+		mainTagline: string;
+		subTagline?: string;
+	}
+
+	let { title, mainTagline, subTagline }: Props = $props();
 </script>
 
 <div class="page-header">

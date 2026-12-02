@@ -1,50 +1,53 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import Icon from './Icon.svelte';
 
-	export let href: string | undefined = undefined;
-	export let type: 'button' | 'submit' | 'reset' = 'button';
-	export let variant: 'primary' | 'secondary' | 'call' | 'quote' | 'residential' | 'commercial' =
-		'primary';
-	export let fullWidth: boolean = false;
-	export let disabled: boolean = false;
-	export let iconName: string | undefined = undefined;
-	export let iconSize: number = 16;
-	export let iconColor: string = 'currentColor';
+	interface Props extends HTMLAttributes<HTMLElement> {
+		href?: string;
+		type?: 'button' | 'submit' | 'reset';
+		variant?: 'primary' | 'secondary' | 'call' | 'quote' | 'residential' | 'commercial';
+		fullWidth?: boolean;
+		disabled?: boolean;
+		iconName?: string;
+		iconSize?: number;
+		iconColor?: string;
+		children?: Snippet;
+	}
+
+	let {
+		href,
+		type = 'button',
+		variant = 'primary',
+		fullWidth = false,
+		disabled = false,
+		iconName,
+		iconSize = 16,
+		iconColor = 'currentColor',
+		children,
+		...rest
+	}: Props = $props();
 </script>
 
 {#if href}
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
-	<a
-		{href}
-		role="button"
-		class="button {variant}"
-		class:full-width={fullWidth}
-		on:click
-		{...$$restProps}
-	>
+	<a {href} role="button" class="button {variant}" class:full-width={fullWidth} {...rest}>
 		{#if iconName}
 			<span class="icon">
 				<Icon name={iconName} size={iconSize} color={iconColor} />
 			</span>
 		{/if}
-		<slot />
+		{@render children?.()}
 	</a>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
-	<button
-		{type}
-		class="button {variant}"
-		class:full-width={fullWidth}
-		{disabled}
-		on:click
-		{...$$restProps}
-	>
+	<button {type} class="button {variant}" class:full-width={fullWidth} {disabled} {...rest}>
 		{#if iconName}
 			<span class="icon">
 				<Icon name={iconName} size={iconSize} color={iconColor} />
 			</span>
 		{/if}
-		<slot />
+		{@render children?.()}
 	</button>
 {/if}
 

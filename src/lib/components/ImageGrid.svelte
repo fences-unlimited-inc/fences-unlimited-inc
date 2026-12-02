@@ -1,10 +1,14 @@
 <script lang="ts">
-	export let images: Array<{
-		src: string;
-		alt: string;
-		caption: string;
-	}>;
-	export let columns: number = 3;
+	interface Props {
+		images: Array<{
+			src: string;
+			alt: string;
+			caption: string;
+		}>;
+		columns?: number;
+	}
+
+	let { images, columns = 3 }: Props = $props();
 </script>
 
 <div class="image-grid" style="--columns: {columns}">
