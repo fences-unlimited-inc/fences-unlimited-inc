@@ -4,7 +4,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import { parseExampleTopic } from '#lib/example-topics.ts';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 
 	let formElement = $state<HTMLFormElement>();
 	let formSubmitted = $state(false);
@@ -12,15 +12,19 @@
 	let isSubmitting = $state(false);
 
 	// Set when the visitor came from an example photo (/contact?topic=Wood+Fencing).
-	// Read after mount because the page is prerendered without a query string.
+	// Read in the browser because the page is prerendered without a query string, and
+	// on every navigation because SvelteKit keeps this component when only the query
+	// changes (e.g. the nav's plain /contact link from /contact?topic=...).
 	let topic = $state<string | null>(null);
 	let comments = $state('');
+	let prefilledComments = '';
 
-	onMount(() => {
+	afterNavigate(() => {
 		topic = parseExampleTopic(page.url.searchParams.get('topic'));
-		if (topic && !comments) {
-			comments = `I'd like to learn more about ${topic}.`;
-		}
+		const next = topic ? `I'd like to learn more about ${topic}.` : '';
+		// Only replace text we filled in, never what the visitor typed
+		if (!comments || comments === prefilledComments) comments = next;
+		prefilledComments = next;
 	});
 
 	const fenceTypes = [

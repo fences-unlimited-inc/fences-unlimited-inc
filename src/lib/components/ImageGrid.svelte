@@ -47,6 +47,14 @@
 		closePhoto();
 	}
 
+	function onClose() {
+		// The browser can close the dialog itself without a cancel event (Chrome skips
+		// cancel for Android back or Escape when the page has no recent user activation).
+		// Pop the history entry too, or the state would still say the photo is open and
+		// tapping the same photo again would do nothing.
+		if (dialog?.isConnected) closePhoto();
+	}
+
 	function onDialogClick(event: MouseEvent) {
 		// A click on the dialog itself (not its content) is a click on the backdrop
 		if (event.target === dialog) closePhoto();
@@ -104,6 +112,7 @@
 	data-example-dialog
 	aria-labelledby={headingId}
 	oncancel={onCancel}
+	onclose={onClose}
 	onclick={onDialogClick}
 >
 	{#if current}
