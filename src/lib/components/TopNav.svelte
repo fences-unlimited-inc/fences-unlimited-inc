@@ -285,9 +285,20 @@
 		}
 	}
 
+	/* Leaves room for wider fallback fonts (e.g. DejaVu Sans on Linux), which
+	   otherwise push "Get a Free Quote" off the right edge just above 860px */
 	@media (max-width: 960px) {
 		.nav-links a {
 			padding: 0;
+		}
+
+		.label {
+			padding: 0.5rem;
+		}
+
+		.nav-links a:hover .label::after,
+		.nav-links a[aria-current='true'] .label::after {
+			width: calc(100% - 1rem);
 		}
 	}
 
