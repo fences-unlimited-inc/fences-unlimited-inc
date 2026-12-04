@@ -2,6 +2,7 @@
 	import Tagline from '#lib/components/Tagline.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import CTASection from '#lib/components/CTASection.svelte';
+	import { EXAMPLE_TOPICS } from '#lib/example-topics.ts';
 	import sportsField from '#lib/assets/sports-field.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 	import basketballCourt from '#lib/assets/basketball-court.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 	import industrialGate from '#lib/assets/industrial-gate.jpg?enhanced&w=1200;800;400&withoutEnlargement';
@@ -15,42 +16,42 @@
 		{
 			src: sportsField,
 			alt: 'Ballfield with tall backstop fencing and netting',
-			caption: 'Sports Fields and Batting Cages'
+			caption: EXAMPLE_TOPICS.sports
 		},
 		{
 			src: basketballCourt,
 			alt: 'Black chain link fence enclosing an outdoor basketball court',
-			caption: 'Basketball courts, Tennis Courts, and Netting'
+			caption: EXAMPLE_TOPICS.courts
 		},
 		{
 			src: industrialGate,
 			alt: 'Black steel security gate at a pool entrance',
-			caption: 'Industrial Security Gates and Fencing'
+			caption: EXAMPLE_TOPICS.industrialGates
 		},
 		{
 			src: indoorWarehouse,
 			alt: 'Wire mesh partition fencing inside a warehouse',
-			caption: 'Warehouse - Indoor'
+			caption: EXAMPLE_TOPICS.warehouse
 		},
 		{
 			src: prisonGate,
 			alt: 'Chain link security gate with yellow safety bollards',
-			caption: 'Prisons'
+			caption: EXAMPLE_TOPICS.prisons
 		},
 		{
 			src: playground,
 			alt: 'Chain link fence around a school playground',
-			caption: 'Playgrounds'
+			caption: EXAMPLE_TOPICS.playgrounds
 		},
 		{
 			src: bollards,
 			alt: 'Black bollards with rope barrier along a parking area',
-			caption: 'Bollards'
+			caption: EXAMPLE_TOPICS.bollards
 		},
 		{
 			src: enclosuresAndDoors,
 			alt: 'Wood slat enclosures with doors beneath elevated townhomes',
-			caption: 'Enclosures and Doors'
+			caption: EXAMPLE_TOPICS.enclosures
 		}
 	];
 </script>

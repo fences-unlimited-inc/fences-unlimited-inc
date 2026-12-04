@@ -2,6 +2,7 @@
 	import Tagline from '#lib/components/Tagline.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import CTASection from '#lib/components/CTASection.svelte';
+	import { EXAMPLE_TOPICS } from '#lib/example-topics.ts';
 	import privacyFence from '#lib/assets/privacy-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 	import poolFence from '#lib/assets/pool-fence.jpg?enhanced&w=1200;800;400&withoutEnlargement';
 	import chainLink from '#lib/assets/chain-link.jpg?enhanced&w=1200;800;400&withoutEnlargement';
@@ -17,52 +18,52 @@
 		{
 			src: privacyFence,
 			alt: 'Horizontal wood privacy fence along a side yard',
-			caption: 'Privacy Fencing'
+			caption: EXAMPLE_TOPICS.privacy
 		},
 		{
 			src: poolFence,
 			alt: 'Black ornamental fence around a backyard pool',
-			caption: 'Pool Enclosures'
+			caption: EXAMPLE_TOPICS.pool
 		},
 		{
 			src: chainLink,
 			alt: 'Black vinyl-coated chain link fence around a yard',
-			caption: 'Chain Link Fencing'
+			caption: EXAMPLE_TOPICS.chainLink
 		},
 		{
 			src: woodFence,
 			alt: 'Shadowbox wood fence along a driveway',
-			caption: 'Wood Fencing'
+			caption: EXAMPLE_TOPICS.wood
 		},
 		{
 			src: ornamentalFence,
 			alt: 'Wood X-rail fence with stacked-stone columns',
-			caption: 'Ornamental Fencing'
+			caption: EXAMPLE_TOPICS.ornamental
 		},
 		{
 			src: pvcFence,
 			alt: 'Black fence with arched gate around a patio',
-			caption: 'PVC Fencing'
+			caption: EXAMPLE_TOPICS.pvc
 		},
 		{
 			src: customGate,
 			alt: 'Arched wood double gate in a privacy fence',
-			caption: 'Custom Gates'
+			caption: EXAMPLE_TOPICS.customGates
 		},
 		{
 			src: petFence,
 			alt: 'Wood picket fence in front of a craftsman-style home',
-			caption: 'Pet Containment'
+			caption: EXAMPLE_TOPICS.pet
 		},
 		{
 			src: splitRailFarm,
 			alt: 'Cedar split rail fence across a yard',
-			caption: 'Split Rail Farm Fence'
+			caption: EXAMPLE_TOPICS.splitRail
 		},
 		{
 			src: framedFarm,
 			alt: 'Wood-framed farm fence with wire mesh',
-			caption: 'Framed Farm Fence with Wire'
+			caption: EXAMPLE_TOPICS.framedFarm
 		}
 	];
 </script>
