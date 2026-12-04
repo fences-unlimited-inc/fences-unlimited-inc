@@ -2,11 +2,26 @@
 	import Tagline from '#lib/components/Tagline.svelte';
 	import { PHONE_NUMBER, PHONE_NUMBER_HREF } from '#lib/constants.ts';
 	import Button from '#lib/components/Button.svelte';
+	import { parseExampleTopic } from '#lib/example-topics.ts';
+	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 
 	let formElement = $state<HTMLFormElement>();
 	let formSubmitted = $state(false);
 	let submissionError = $state(false);
 	let isSubmitting = $state(false);
+
+	// Set when the visitor came from an example photo (/contact?topic=Wood+Fencing).
+	// Read after mount because the page is prerendered without a query string.
+	let topic = $state<string | null>(null);
+	let comments = $state('');
+
+	onMount(() => {
+		topic = parseExampleTopic(page.url.searchParams.get('topic'));
+		if (topic && !comments) {
+			comments = `I'd like to learn more about ${topic}.`;
+		}
+	});
 
 	const fenceTypes = [
 		'Wood',
@@ -56,7 +71,8 @@
 				const g = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
 				g?.('event', 'generate_lead', {
 					event_category: 'contact_form',
-					fence_types: (formDataObj['fence-types'] as string[]).join(', ') || 'none'
+					fence_types: (formDataObj['fence-types'] as string[]).join(', ') || 'none',
+					topic: topic ?? 'none'
 				});
 			} else {
 				console.error('Form submission failed:', result);
@@ -88,10 +104,17 @@
 </svelte:head>
 
 <div class="contact-page">
-	<Tagline
-		title="Contact Us for a Free Fence Estimate"
-		mainTagline="Let's Build Your Perfect Fence Together"
-	/>
+	{#if topic}
+		<Tagline
+			title={`Let's Talk About ${topic}`}
+			mainTagline="Questions, ideas, or options: we're happy to help"
+		/>
+	{:else}
+		<Tagline
+			title="Contact Us for a Free Fence Estimate"
+			mainTagline="Let's Build Your Perfect Fence Together"
+		/>
+	{/if}
 
 	<div class="contact-content">
 		<section class="contact-info">
@@ -144,7 +167,14 @@
 
 				<form bind:this={formElement} onsubmit={handleSubmit}>
 					<input type="hidden" name="access_key" value="99226058-4277-4d38-95fa-4aa669cb9be8" />
-					<input type="hidden" name="subject" value="Website form lead" />
+					<input
+						type="hidden"
+						name="subject"
+						value={topic ? `Website question: ${topic}` : 'Website form lead'}
+					/>
+					{#if topic}
+						<input type="hidden" name="topic" value={topic} />
+					{/if}
 					<input type="hidden" name="from_name" value="Web Form" />
 					<input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
@@ -214,6 +244,7 @@
 							id="comments"
 							name="comments"
 							rows="4"
+							bind:value={comments}
 							placeholder="Tell us more about your project..."
 						></textarea>
 					</div>

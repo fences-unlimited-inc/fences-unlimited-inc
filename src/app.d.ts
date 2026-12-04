@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Caption of the example photo open in the ImageGrid dialog */
+			exampleTopic?: string;
+		}
 		// interface Platform {}
 	}
 }
