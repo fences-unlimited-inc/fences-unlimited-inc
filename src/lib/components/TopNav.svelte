@@ -23,7 +23,9 @@
 		isMenuOpen = false;
 	}
 
-	// Closes the menu after any navigation: a menu link, the logo, or back/forward
+	// Closes the menu after any navigation: a menu link, the logo, or back/forward.
+	// The phone and Facebook links are not SvelteKit navigations, so they close it
+	// themselves with onclick.
 	afterNavigate(closeMenu);
 
 	function handleKeydown(event: KeyboardEvent) {
@@ -108,6 +110,7 @@
 			rel="external"
 			class="phone-cta"
 			title="Call {PHONE_NUMBER}"
+			onclick={closeMenu}
 			data-gtag-event="phone_call"
 			data-gtag-category="conversion"
 		>
@@ -123,6 +126,7 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			class="social-link"
+			onclick={closeMenu}
 			aria-label="Visit Fences Unlimited Inc. on Facebook"
 			data-gtag-event="social_click"
 			data-gtag-label="Facebook"

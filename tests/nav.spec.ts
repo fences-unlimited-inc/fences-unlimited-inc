@@ -70,10 +70,15 @@ test.describe('nav', () => {
 		test(`nav fits without scrolling sideways at ${width}px`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto('/');
+			// Measure the menu items while they are showing
+			if (await page.locator(HAMBURGER).isVisible()) {
+				await openMenu(page);
+			}
 
 			const overflowing = await page.locator(NAV).evaluate((nav: HTMLElement) =>
 				[nav, ...nav.querySelectorAll<HTMLElement>('a, button')]
-					.filter((el) => el.offsetParent !== null || el === nav)
+					// The closed menu is hidden with visibility, which offsetParent does not catch
+					.filter((el) => el === nav || el.checkVisibility({ visibilityProperty: true }))
 					.filter((el) => {
 						const r = el.getBoundingClientRect();
 						return r.left < 0 || r.right > window.innerWidth;
@@ -159,6 +164,20 @@ test.describe('nav', () => {
 			await expect(page.locator(HAMBURGER)).toHaveAttribute('aria-expanded', 'false');
 			await expect(page).toHaveURL('/');
 		});
+
+		for (const name of ['(615) 299-9979', 'Visit Fences Unlimited Inc. on Facebook']) {
+			test(`tapping "${name}" closes the menu`, async ({ page }) => {
+				// Keep the browser from dialing or opening a tab; the menu's own click handler still runs
+				await page.evaluate(() =>
+					window.addEventListener('click', (event) => event.preventDefault(), { capture: true })
+				);
+				await openMenu(page);
+				await page.locator('#main-navigation-links').getByRole('link', { name }).click();
+
+				await expect(page.locator(HAMBURGER)).toHaveAttribute('aria-expanded', 'false');
+				await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
+			});
+		}
 
 		test('page does not scroll behind the open menu', async ({ page }) => {
 			await openMenu(page);
