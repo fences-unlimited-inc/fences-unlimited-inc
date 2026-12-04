@@ -19,8 +19,6 @@ export default defineConfig({
 	forbidOnly: !!process.env.CI,
 	/* Retry on CI only */
 	retries: process.env.CI ? 2 : 0,
-	/* Opt out of parallel tests on CI. */
-	workers: process.env.CI ? 1 : undefined,
 	/* Reporter to use. See https://playwright.dev/docs/test-reporters */
 	reporter: 'html',
 	/* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -89,9 +87,11 @@ export default defineConfig({
 		}
 	],
 
-	/* Run your local dev server before starting the tests */
+	/* Locally, test against the dev server. On CI the job has already built the site, so serve
+	 * that build: pages load much faster than through dev's on-demand transforms, and it tests
+	 * what actually ships. */
 	webServer: {
-		command: 'npm run dev',
+		command: process.env.CI ? 'npm run preview -- --port 5173 --strictPort' : 'npm run dev',
 		url: 'http://localhost:5173',
 		reuseExistingServer: !process.env.CI,
 		stdout: 'pipe',
