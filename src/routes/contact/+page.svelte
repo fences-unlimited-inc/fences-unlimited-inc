@@ -317,6 +317,7 @@
 	input[type='tel'],
 	input[type='email'],
 	textarea {
+		box-sizing: border-box;
 		width: 100%;
 		padding: 0.75rem;
 		border: 1px solid #ddd;
@@ -384,7 +385,7 @@
 
 	@media (max-width: 860px) {
 		.contact-content {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.contact-page {
@@ -397,6 +398,25 @@
 
 		.contact-info {
 			order: 2;
+		}
+	}
+
+	/* The hCaptcha widget is a fixed 302px wide, so give it room on phones */
+	@media (max-width: 430px) {
+		.contact-form,
+		.contact-info {
+			padding: 1rem;
+		}
+	}
+
+	@media (max-width: 359px) {
+		.h-captcha {
+			margin-inline: -1rem;
+		}
+
+		/* Keeps the email address on one line inside the card */
+		.contact-info a {
+			font-size: 0.9em;
 		}
 	}
 </style>
