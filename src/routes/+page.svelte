@@ -140,7 +140,7 @@
 
 	.content-panel {
 		max-width: 600px;
-		background-color: rgba(255, 255, 255, 0.9);
+		background-color: color-mix(in srgb, var(--color-page) 90%, transparent);
 		padding: 2rem;
 		border-radius: 8px;
 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -183,7 +183,7 @@
 	/* Button styles now handled by Button component */
 
 	.quick-contact {
-		background-color: #f5f5f5;
+		background-color: var(--color-background-light);
 		padding: 4rem 2rem;
 		text-align: center;
 	}

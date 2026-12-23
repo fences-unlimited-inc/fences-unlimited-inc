@@ -51,6 +51,6 @@
 	}
 
 	.links a {
-		color: var(--color-primary);
+		color: var(--color-accent-text);
 	}
 </style>

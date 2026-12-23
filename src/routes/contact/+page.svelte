@@ -277,7 +277,7 @@
 	}
 
 	.contact-info {
-		background-color: #f8f8f8;
+		background-color: var(--color-surface);
 		padding: 2rem;
 		border-radius: 8px;
 		height: fit-content;
@@ -293,11 +293,11 @@
 
 	.info-block h3 {
 		margin-bottom: 0.5rem;
-		color: var(--color-text-dark);
+		color: var(--color-text);
 	}
 
 	.contact-form {
-		background-color: #fff;
+		background-color: var(--color-page);
 		padding: 2rem;
 		border-radius: 8px;
 		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -317,6 +317,7 @@
 	input[type='tel'],
 	input[type='email'],
 	textarea {
+		box-sizing: border-box;
 		width: 100%;
 		padding: 0.75rem;
 		border: 1px solid #ddd;
@@ -344,6 +345,7 @@
 
 	.success-message {
 		background-color: #f0fff4;
+		color: var(--color-text-dark);
 		border: 1px solid #68d391;
 		border-radius: 8px;
 		padding: 2rem;
@@ -384,7 +386,7 @@
 
 	@media (max-width: 860px) {
 		.contact-content {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.contact-page {
@@ -397,6 +399,25 @@
 
 		.contact-info {
 			order: 2;
+		}
+	}
+
+	/* The hCaptcha widget is a fixed 302px wide, so give it room on phones */
+	@media (max-width: 430px) {
+		.contact-form,
+		.contact-info {
+			padding: 1rem;
+		}
+	}
+
+	@media (max-width: 359px) {
+		.h-captcha {
+			margin-inline: -1rem;
+		}
+
+		/* Keeps the email address on one line inside the card */
+		.contact-info a {
+			font-size: 0.9em;
 		}
 	}
 </style>

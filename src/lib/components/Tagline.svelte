@@ -25,7 +25,7 @@
 	}
 
 	h1 {
-		color: var(--color-text-dark);
+		color: var(--color-text);
 		/* Scales down on narrow screens so long, keyword-rich headings don't wrap excessively */
 		font-size: clamp(1.9rem, 4vw + 0.75rem, 2.8rem);
 		line-height: 1.15;
@@ -42,7 +42,7 @@
 	.main-tagline {
 		font-size: 2rem;
 		font-weight: 600;
-		color: var(--color-primary);
+		color: var(--color-accent-text);
 		margin: 0 0 0.5rem 0;
 	}
 
