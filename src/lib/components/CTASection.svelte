@@ -28,14 +28,14 @@
 	.cta-section {
 		margin-top: 4rem;
 		padding: 2rem;
-		background-color: #f8f8f8;
+		background-color: var(--color-surface);
 		border-radius: 8px;
 		text-align: center;
 	}
 
 	.cta-section h2 {
 		margin-bottom: 1rem;
-		color: var(--color-text-dark);
+		color: var(--color-text);
 	}
 
 	.cta-section p {

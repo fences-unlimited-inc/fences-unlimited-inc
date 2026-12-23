@@ -277,7 +277,7 @@
 	}
 
 	.contact-info {
-		background-color: #f8f8f8;
+		background-color: var(--color-surface);
 		padding: 2rem;
 		border-radius: 8px;
 		height: fit-content;
@@ -293,11 +293,11 @@
 
 	.info-block h3 {
 		margin-bottom: 0.5rem;
-		color: var(--color-text-dark);
+		color: var(--color-text);
 	}
 
 	.contact-form {
-		background-color: #fff;
+		background-color: var(--color-page);
 		padding: 2rem;
 		border-radius: 8px;
 		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -345,6 +345,7 @@
 
 	.success-message {
 		background-color: #f0fff4;
+		color: var(--color-text-dark);
 		border: 1px solid #68d391;
 		border-radius: 8px;
 		padding: 2rem;

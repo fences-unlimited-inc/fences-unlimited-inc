@@ -203,7 +203,7 @@
 	}
 
 	.image-card-button:focus-visible {
-		outline: 3px solid var(--color-secondary);
+		outline: 3px solid var(--color-focus);
 		outline-offset: 4px;
 	}
 
@@ -242,7 +242,7 @@
 	.image-caption {
 		display: block;
 		font-size: 1.2rem;
-		color: var(--color-text-dark);
+		color: var(--color-text);
 		margin: 0;
 		font-weight: 500;
 	}
@@ -257,7 +257,7 @@
 		}
 
 		.image-card-button:hover .image-caption {
-			color: var(--color-primary);
+			color: var(--color-accent-text);
 		}
 	}
 
@@ -274,7 +274,8 @@
 		margin: 0;
 		padding: 0;
 		border: none;
-		background-color: #fff;
+		background-color: var(--color-page);
+		color: inherit;
 		overscroll-behavior: contain;
 	}
 
@@ -310,7 +311,7 @@
 	.dialog-body h2 {
 		margin: 0 0 0.5rem;
 		font-size: 1.4rem;
-		color: var(--color-text-dark);
+		color: var(--color-text);
 	}
 
 	.dialog-body p {
